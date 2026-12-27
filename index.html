@@ -592,8 +592,8 @@
   .resize {
     resize: both;
   }
-  .list-inside {
-    list-style-position: inside;
+  .list-outside {
+    list-style-position: outside;
   }
   .list-disc {
     list-style-type: disc;
@@ -867,12 +867,6 @@
   .bg-rose-100 {
     background-color: var(--color-rose-100);
   }
-  .bg-rose-100\/90 {
-    background-color: color-mix(in srgb, oklch(94.1% 0.03 12.58) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-rose-100) 90%, transparent);
-    }
-  }
   .bg-rose-500 {
     background-color: var(--color-rose-500);
   }
@@ -881,12 +875,6 @@
   }
   .bg-sky-100 {
     background-color: var(--color-sky-100);
-  }
-  .bg-sky-100\/90 {
-    background-color: color-mix(in srgb, oklch(95.1% 0.026 236.824) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-sky-100) 90%, transparent);
-    }
   }
   .bg-sky-500 {
     background-color: var(--color-sky-500);
@@ -1279,11 +1267,17 @@
   .pt-1 {
     padding-top: var(--spacing);
   }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
   .pb-0 {
     padding-bottom: 0px;
   }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pl-8 {
+    padding-left: calc(var(--spacing) * 8);
   }
   .text-center {
     text-align: center;
@@ -2792,6 +2786,53 @@
       z-index: 60;
     }
 
+    /* 沒開「ㄅㄆㄇ注音版」時，揭曉的姓名與名單設定都不顯示注音 */
+    body:not(.zy-on) #boys-name-text .zhuyin-bopomofo, body:not(.zy-on) #girls-name-text .zhuyin-bopomofo { display: none; }
+    body:not(.zy-on) .student-zhuyin-input, body:not(.zy-on) #btn-fill-zhuyin { display: none !important; }
+    /* 注音版：區塊標題列的「共 N 位・待抽 N 位」縮小，維持在右側同一列 */
+    body.zy-on #boys-status-badge, body.zy-on #girls-status-badge { margin-left: auto; }
+    @media (min-width: 560px) { body.zy-on .sect-head { flex-wrap: nowrap; } body.zy-on .sect-head > div:first-child { min-width: 0; } }
+    @media (max-width: 420px) { body.zy-on #boys-photo-placeholder > span, body.zy-on #girls-photo-placeholder > span { font-size: 15px; padding-left: 0.9rem; padding-right: 0.9rem; } }
+    @media (max-width: 559px) {
+      body.zy-on .sect-head { flex-wrap: nowrap; gap: 4px; padding-left: 0; padding-right: 0; }
+      body.zy-on .sect-head > div:first-child { gap: 6px; min-width: 0; }
+      body.zy-on .sect-head > div:first-child [data-face] { transform: scale(0.8); transform-origin: left center; margin-right: -8px; }
+      body.zy-on .sect-head h2 { font-size: 18px; }
+      body.zy-on #boys-status-badge, body.zy-on #girls-status-badge { font-size: 11px !important; padding: 1px 8px !important; flex-shrink: 0; }
+    }
+    @media (max-width: 380px) { body.zy-on .sect-head h2 { font-size: 16px; } body.zy-on #boys-status-badge, body.zy-on #girls-status-badge { font-size: 10px !important; padding: 1px 6px !important; } }
+    /* 手機版注音版：標題、提示、問答文字尺寸協調 */
+    @media (max-width: 559px) {
+      body.zy-on #boys-name-placeholder span[data-zy], body.zy-on #girls-name-placeholder span[data-zy] { font-size: 20px; }
+      body.zy-on #boys-name-text, body.zy-on #girls-name-text { font-size: 22px; }
+      body.zy-on #boys-photo-placeholder > span, body.zy-on #girls-photo-placeholder > span { font-size: 16px; }
+      body.zy-on .sect-head h2 { font-size: 19px; }
+    }
+    @media (max-width: 380px) { body.zy-on .sect-head h2 { font-size: 16px; } body.zy-on #boys-photo-placeholder > span, body.zy-on #girls-photo-placeholder > span { font-size: 15px; } }
+    /* 電腦版（投影／大螢幕）：文字放大，讓後排同學也看得清楚 */
+    @media (min-width: 1024px) {
+      .sect-head h2 { font-size: clamp(34px, 3.3vw, 48px) !important; }
+      #boys-status-badge, #girls-status-badge { font-size: clamp(18px, 1.7vw, 24px) !important; padding: 0.2em 0.9em !important; }
+      #boys-photo-placeholder > span, #girls-photo-placeholder > span { font-size: clamp(24px, 2.2vw, 32px) !important; }
+      #boys-name-placeholder span[data-zy], #girls-name-placeholder span[data-zy] { font-size: clamp(36px, 3.6vw, 52px) !important; }
+      #boys-name-text, #girls-name-text { font-size: clamp(44px, min(5vw, 8vh), 80px) !important; line-height: 1.1; }
+      body.zy-on #boys-name-text, body.zy-on #girls-name-text { font-size: clamp(38px, min(4.2vw, 6.8vh), 64px) !important; }
+      body.zy-on #boys-name-placeholder span[data-zy], body.zy-on #girls-name-placeholder span[data-zy] { font-size: clamp(32px, 3.2vw, 44px) !important; }
+      body.zy-on .sect-head h2 { font-size: clamp(28px, 2.5vw, 36px) !important; }
+      body.zy-on #boys-status-badge, body.zy-on #girls-status-badge { font-size: clamp(15px, 1.25vw, 18px) !important; }
+    }
+    @media (min-width: 1024px) and (max-width: 1100px) { body.zy-on #boys-status-badge, body.zy-on #girls-status-badge { font-size: 13px !important; } body.zy-on .sect-head h2 { font-size: 26px !important; } }
+    /* 電腦版：主題字放大約 1/4 */
+    @media (min-width: 1280px) {
+      h1.playful-title-font { font-size: 2.75rem !important; }
+      .title-stroke-en { font-size: 2.8rem !important; }
+    }
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      h1.playful-title-font { font-size: 2.4rem !important; }
+    }
+    @media (min-width: 1280px) and (max-height: 780px) { h1.playful-title-font { font-size: 2.3rem !important; } .title-stroke-en { font-size: 2.3rem !important; } }
+    /* 電腦版注音版：主題字稍微往下，避免貼近上緣 */
+    @media (min-width: 1024px) { body.zy-on h1.playful-title-font { transform: translateY(12px); } }
     /* 國小一年級標準直式注音排版樣式 */
     .zhuyin-char-group {
       display: inline-flex;
@@ -2957,10 +2998,10 @@
 
           <!-- 五個功能鈕（圖示在上、文字在下，大小一致）-->
           <div class="grid grid-cols-5 gap-1.5 w-full sm:w-auto shrink-0">
-            <button id="btn-zy-toggle" type="button" aria-pressed="false" title="低年級ㄅㄆㄇ版：畫面文字加上注音" aria-label="低年級ㄅㄆㄇ版"
+            <button id="btn-zy-toggle" type="button" aria-pressed="false" title="ㄅㄆㄇ注音版：畫面文字加上注音" aria-label="ㄅㄆㄇ注音版"
               class="hdr-tile bg-gradient-to-b from-white to-pink-50 hover:from-pink-50 hover:to-pink-100/80 text-pink-800 border-pink-300">
               <span class="text-[15px] font-black tracking-tighter leading-none whitespace-nowrap">ㄅㄆㄇ</span>
-              <span id="zy-toggle-label" class="hdr-tile-label">低年級版</span>
+              <span id="zy-toggle-label" class="hdr-tile-label">注音版</span>
             </button>
             <button id="btn-sound" type="button" title="開啟或關閉音效"
               class="hdr-tile bg-gradient-to-b from-white to-teal-50 hover:from-teal-50 hover:to-teal-100/80 text-teal-800 border-teal-300">
@@ -2997,13 +3038,13 @@
         class="bg-gradient-to-b from-sky-100/95 via-sky-50/90 to-blue-100/95 rounded-[2.25rem] border-4 border-sky-300 shadow-[0_12px_28px_rgba(56,189,248,0.18)] min-h-[460px] lg:min-h-0 p-3.5 md:p-5 flex flex-col gap-3 md:gap-4 relative overflow-hidden">
         
         <!-- 男生區頂部標題列 -->
-        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2">
+        <div class="sect-head flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2">
           <div class="flex items-center gap-2.5 shrink-0">
             <span data-face="boy" data-size="42" class="bg-white p-1 rounded-2xl shadow-sm border-2 border-sky-200 inline-flex items-center justify-center"></span>
             <h2 data-zy class="whitespace-nowrap text-2xl md:text-3xl font-black text-sky-900 tracking-wide">男生區</h2>
           </div>
-          <div id="boys-status-badge" data-zy class="whitespace-nowrap bg-gradient-to-r from-sky-500 to-blue-500 text-white font-extrabold text-sm md:text-base px-3.5 py-1 rounded-full shadow-sm border border-sky-300/50">
-            共 15 位・待抽 15 位
+          <div id="boys-status-badge" class="whitespace-nowrap bg-gradient-to-r from-sky-500 to-blue-500 text-white font-extrabold text-sm md:text-base px-3.5 py-1 rounded-full shadow-sm border border-sky-300/50">
+            共 10 位・待抽 10 位
           </div>
         </div>
 
@@ -3044,7 +3085,6 @@
 
           <!-- 揭曉姓名答案顯示區（國字＋注音） -->
           <div id="boys-name-display" class="hidden flex items-center justify-center gap-2">
-            <span data-zy class="whitespace-nowrap shrink-0 text-sm md:text-base font-extrabold text-sky-700 bg-sky-100/90 border border-sky-200 px-2.5 py-0.5 rounded-full">🎉 答案</span>
             <div id="boys-name-text" class="text-3xl sm:text-4xl md:text-5xl font-black text-sky-950 tracking-wider drop-shadow-2xs leading-none">
               王小明
             </div>
@@ -3058,13 +3098,13 @@
         class="bg-gradient-to-b from-rose-100/95 via-pink-50/90 to-rose-100/95 rounded-[2.25rem] border-4 border-rose-300 shadow-[0_12px_28px_rgba(244,63,94,0.16)] min-h-[460px] lg:min-h-0 p-3.5 md:p-5 flex flex-col gap-3 md:gap-4 relative overflow-hidden">
         
         <!-- 女生區頂部標題列 -->
-        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2">
+        <div class="sect-head flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-2">
           <div class="flex items-center gap-2.5 shrink-0">
             <span data-face="girl" data-size="42" class="bg-white p-1 rounded-2xl shadow-sm border-2 border-rose-200 inline-flex items-center justify-center"></span>
             <h2 data-zy class="whitespace-nowrap text-2xl md:text-3xl font-black text-rose-900 tracking-wide">女生區</h2>
           </div>
-          <div id="girls-status-badge" data-zy class="whitespace-nowrap bg-gradient-to-r from-rose-400 to-pink-500 text-white font-extrabold text-sm md:text-base px-3.5 py-1 rounded-full shadow-sm border border-rose-300/50">
-            共 13 位・待抽 13 位
+          <div id="girls-status-badge" class="whitespace-nowrap bg-gradient-to-r from-rose-400 to-pink-500 text-white font-extrabold text-sm md:text-base px-3.5 py-1 rounded-full shadow-sm border border-rose-300/50">
+            共 10 位・待抽 10 位
           </div>
         </div>
 
@@ -3105,7 +3145,6 @@
 
           <!-- 揭曉姓名答案顯示區（國字＋注音） -->
           <div id="girls-name-display" class="hidden flex items-center justify-center gap-2">
-            <span data-zy class="whitespace-nowrap shrink-0 text-sm md:text-base font-extrabold text-rose-700 bg-rose-100/90 border border-rose-200 px-2.5 py-0.5 rounded-full">🎉 答案</span>
             <div id="girls-name-text" class="text-3xl sm:text-4xl md:text-5xl font-black text-rose-950 tracking-wider drop-shadow-2xs leading-none">
               林小美
             </div>
@@ -3172,7 +3211,7 @@
             <div class="font-black text-amber-900 mb-0.5">設定名單 4 步驟</div>
             <ol class="space-y-1 font-bold text-slate-700">
               <li><b class="text-sky-700">① 設人數：</b>在「男生名單／女生名單」旁填人數，按「套用人數」。<span id="settings-tip" class="text-slate-500"></span></li>
-              <li><b class="text-sky-700">② 填姓名：</b>直接輸入，或用「Excel匯入姓名」一次匯入。注音會自動補上，查不到的欄位會標紅，請手動輸入（空白鍵隔開每個字）。</li>
+              <li><b class="text-sky-700">② 填姓名：</b>直接輸入，或用「Excel匯入姓名」一次匯入。<b class="text-pink-700">（開啟「ㄅㄆㄇ注音版」時）</b>注音會自動補上，查不到的欄位會標紅，請手動輸入（空白鍵隔開每個字）。</li>
               <li><b class="text-sky-700">③ 放照片：</b>按「選照片」，或「批次匯入照片」（檔名要有座號，如 01.jpg）。放入後不會自動找臉；需要時按「偵測全部臉部」，或按每位旁邊的 <span data-face="smile" data-size="18"></span>。</li>
               <li><b class="text-sky-700">④ 存起來：</b>按最下方「💾 儲存並套用名單」才會生效。</li>
             </ol>
@@ -3217,9 +3256,9 @@
           </div>
         </div>
         <div class="p-4 md:p-6 overflow-y-auto flex-1 bg-slate-50">
-          <!-- 男生 15 位設定清單 -->
+          <!-- 男生 10 位設定清單 -->
           <div id="boys-editor-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
-          <!-- 女生 13 位設定清單 -->
+          <!-- 女生 10 位設定清單 -->
           <div id="girls-editor-list" class="hidden grid-cols-1 lg:grid-cols-2 gap-3"></div>
         </div>
       </div>
@@ -3324,21 +3363,18 @@
       <!-- 區塊二：特色 -->
       <div class="rounded-2xl border-2 border-violet-200 overflow-hidden">
         <div class="bg-violet-100 text-violet-800 text-sm font-black px-3 py-1">特色</div>
-        <ul class="px-3 py-2 space-y-0.5 text-sm font-bold text-slate-700 list-disc list-inside">
+        <ul class="pl-8 pr-3 py-2 space-y-0.5 text-sm font-bold text-slate-700 list-disc list-outside">
           <li>男生、女生分開抽，不重複</li>
-          <li>姓名自動加注音</li>
-          <li><b class="text-pink-700">低年級ㄅㄆㄇ版</b>：按 ㄅㄆㄇ 鈕，畫面加注音</li>
+          <li><b class="text-pink-700">ㄅㄆㄇ注音版</b>：按 ㄅㄆㄇ 鈕，畫面加注音</li>
           <li>偵測臉部：「名單設定」按 <span data-face="smile" data-size="18"></span> 或「偵測全部臉部」</li>
-          <li>可用 Excel 匯入名單</li>
-          <li>設定可備份，資料不上傳</li>
+          <li>可匯入名單及照片（名單可用 Excel）</li>
+          <li>設定可備份，資料不上傳（學生姓名與照片只存在這台裝置的瀏覽器）</li>
         </ul>
       </div>
-      <div class="text-xs font-bold text-slate-400 mt-2 text-center">換名單、換照片、換人數：「名單設定」</div>
       <details class="mt-2 text-[11px] leading-snug text-slate-500">
         <summary class="cursor-pointer font-bold text-center select-none">資料來源與授權</summary>
         <div class="mt-1 space-y-1 font-medium">
           <p>注音資料：中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》。網址：https://dict.revised.moe.edu.tw/（依「創用CC 姓名標示－禁止改作 臺灣 3.0 版」授權；經萌典 moedict.tw 提供，本程式僅查詢單字讀音，未修改內容）。</p>
-          <p>學生姓名與照片只存在這台裝置的瀏覽器，不會上傳。</p>
         </div>
       </details>
     </div>
@@ -3346,7 +3382,7 @@
 
   <script>
     /**
-     * 預設全班 28 位同學資料（男生 15 位、女生 13 位，含對應注音）
+     * 預設全班 20 位同學資料（男生 10 位、女生 10 位，含對應注音）
      * 老師可隨時透過右上角「⚙️ 名單設定」修改姓名、注音與照片
      */
     const DEFAULT_ROSTER = {
@@ -3360,12 +3396,7 @@
         { id: 'b7', name: '吳承翰', zhuyin: 'ㄨˊ ㄔㄥˊ ㄏㄢˋ', photo: '' },
         { id: 'b8', name: '蔡宇澤', zhuyin: 'ㄘㄞˋ ㄩˇ ㄗㄜˊ', photo: '' },
         { id: 'b9', name: '楊彥博', zhuyin: 'ㄧㄤˊ ㄧㄢˋ ㄅㄛˊ', photo: '' },
-        { id: 'b10', name: '許哲維', zhuyin: 'ㄒㄩˇ ㄓㄜˊ ㄨㄟˊ', photo: '' },
-        { id: 'b11', name: '鄭凱文', zhuyin: 'ㄓㄥˋ ㄎㄞˇ ㄨㄣˊ', photo: '' },
-        { id: 'b12', name: '謝秉勳', zhuyin: 'ㄒㄧㄝˋ ㄅㄧㄥˇ ㄒㄩㄣ', photo: '' },
-        { id: 'b13', name: '郭冠廷', zhuyin: 'ㄍㄨㄛ ㄍㄨㄢˋ ㄊㄧㄥˊ', photo: '' },
-        { id: 'b14', name: '洪瑋哲', zhuyin: 'ㄏㄨㄥˊ ㄨㄟˇ ㄓㄜˊ', photo: '' },
-        { id: 'b15', name: '曾子豪', zhuyin: 'ㄗㄥ ㄗˇ ㄏㄠˊ', photo: '' }
+        { id: 'b10', name: '許哲維', zhuyin: 'ㄒㄩˇ ㄓㄜˊ ㄨㄟˊ', photo: '' }
       ],
       girls: [
         { id: 'g1', name: '林小美', zhuyin: 'ㄌㄧㄣˊ ㄒㄧㄠˇ ㄇㄟˇ', photo: '' },
@@ -3377,10 +3408,7 @@
         { id: 'g7', name: '蔡依晨', zhuyin: 'ㄘㄞˋ ㄧ ㄔㄣˊ', photo: '' },
         { id: 'g8', name: '楊雅涵', zhuyin: 'ㄧㄤˊ ㄧㄚˇ ㄏㄢˊ', photo: '' },
         { id: 'g9', name: '許心怡', zhuyin: 'ㄒㄩˇ ㄒㄧㄣ ㄧˊ', photo: '' },
-        { id: 'g10', name: '鄭羽希', zhuyin: 'ㄓㄥˋ ㄩˇ ㄒㄧ', photo: '' },
-        { id: 'g11', name: '謝宜蓁', zhuyin: 'ㄒㄧㄝˋ ㄧˊ ㄓㄣ', photo: '' },
-        { id: 'g12', name: '郭宥希', zhuyin: 'ㄍㄨㄛ ㄧㄡˋ ㄒㄧ', photo: '' },
-        { id: 'g13', name: '周芷妍', zhuyin: 'ㄓㄡ ㄓˇ ㄧㄢˊ', photo: '' }
+        { id: 'g10', name: '鄭羽希', zhuyin: 'ㄓㄥˋ ㄩˇ ㄒㄧ', photo: '' }
       ]
     };
 
@@ -4264,17 +4292,17 @@
         btn.classList.toggle('ring-4', zyUi);
         btn.classList.toggle('ring-pink-300', zyUi);
         const lb = document.getElementById('zy-toggle-label');
-        if (lb) lb.textContent = '低年級版';
+        if (lb) lb.textContent = '注音版';
       }
       if (typeof layoutFacePhotos === 'function') layoutFacePhotos(document);
     }
     function toggleZyUi() {
       zyUi = !zyUi;
-      try { localStorage.setItem(ZY_KEY, zyUi ? '1' : '0'); } catch (e) {}
       refreshZyAll();
     }
     function loadZyUi() {
-      try { zyUi = localStorage.getItem(ZY_KEY) === '1'; } catch (e) { zyUi = false; }
+      zyUi = false; // 每次開啟預設不使用注音版
+      try { localStorage.removeItem(ZY_KEY); } catch (e) {}
       refreshZyAll();
     }
 
@@ -4611,8 +4639,8 @@
       document.getElementById('boys-total').textContent = totalBoys;
       document.getElementById('girls-total').textContent = totalGirls;
 
-      setZyText(document.getElementById('boys-status-badge'), `共 ${totalBoys} 位・待抽 ${remBoys} 位`);
-      setZyText(document.getElementById('girls-status-badge'), `共 ${totalGirls} 位・待抽 ${remGirls} 位`);
+      document.getElementById('boys-status-badge').textContent = `共 ${totalBoys} 位・待抽 ${remBoys} 位`;
+      document.getElementById('girls-status-badge').textContent = `共 ${totalGirls} 位・待抽 ${remGirls} 位`;
     }
 
     /* =========================================================================
@@ -5029,6 +5057,7 @@
       syncCountUI();
       switchSettingsTab('boys');
 
+      closeSettingsTips();
       const modal = document.getElementById('settings-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -5038,7 +5067,13 @@
       syncModalSizeUI();
     }
 
+    function closeSettingsTips() {
+      const tips = document.querySelector('#settings-modal details');
+      if (tips) tips.open = false;
+    }
+
     function closeSettingsModal() {
+      closeSettingsTips();
       const modal = document.getElementById('settings-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
