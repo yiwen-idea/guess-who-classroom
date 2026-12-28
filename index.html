@@ -5175,7 +5175,7 @@
 
     // 以臉部為中心，放大成「完整臉部＋頭髮＋一點留白」的正方形範圍
     // 取景比例（以「臉高」為單位）：頭頂上方留 0.65 倍臉高的空間、下巴以下取 1.35 倍臉高（到胸部）
-    const FACE_FRAMING = { headroom: 0.65, below: 1.35 };
+    const FACE_FRAMING = { headroom: 0.95, below: 1.6, minHeadroom: 0.75 };   // 偵測框通常不含頭髮，所以頭頂要多留空間
 
     // 依「照片框」實際的寬高比(aspect)，算出要顯示原圖的哪一塊區域（像素）
     function computeFramingRect(face, W, H, aspect) {
@@ -5191,7 +5191,7 @@
       if (s < 1) {                           // 照片範圍不夠大：縮小取景框，優先保住完整的頭
         cropW *= s;
         cropH *= s;
-        top = faceTop - 0.25 * faceH;
+        top = faceTop - Math.max(FACE_FRAMING.minHeadroom, FACE_FRAMING.headroom * s) * faceH;   // 寧可少取下半身，也不切到頭髮
       } else {
         top = faceTop - FACE_FRAMING.headroom * faceH;
       }
