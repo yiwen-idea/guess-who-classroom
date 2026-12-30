@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <!-- 資訊安全：內容安全政策（CSP）。只允許本網頁用到的幾個網站，其餘一律擋下：
        不能把資料傳到別的網站、不能載入外部圖片／框架／物件、不能偷換 <base>、不能送出表單。-->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src data: blob:; connect-src https://www.moedict.tw https://cdn.jsdelivr.net https://cdn.tailwindcss.com; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src data: blob:; connect-src https://www.googleapis.com https://accounts.google.com https://oauth2.googleapis.com https://www.moedict.tw https://cdn.jsdelivr.net https://cdn.tailwindcss.com; worker-src blob:; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>猜猜我是誰 Guess Who - 班級認識同學抽抽樂</title>
@@ -47,6 +47,7 @@
     --color-amber-400: oklch(82.8% 0.189 84.429);
     --color-amber-500: oklch(76.9% 0.188 70.08);
     --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
     --color-amber-900: oklch(41.4% 0.112 45.904);
     --color-amber-950: oklch(27.9% 0.077 45.635);
     --color-yellow-100: oklch(97.3% 0.071 103.193);
@@ -595,8 +596,8 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
-  .grid-cols-5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  .grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -702,6 +703,10 @@
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
+  }
+  .border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
   }
   .border-2 {
     border-style: var(--tw-border-style);
@@ -885,6 +890,9 @@
   .bg-slate-200 {
     background-color: var(--color-slate-200);
   }
+  .bg-slate-500 {
+    background-color: var(--color-slate-500);
+  }
   .bg-slate-600 {
     background-color: var(--color-slate-600);
   }
@@ -905,6 +913,9 @@
   }
   .bg-teal-600 {
     background-color: var(--color-teal-600);
+  }
+  .bg-transparent {
+    background-color: transparent;
   }
   .bg-violet-100 {
     background-color: var(--color-violet-100);
@@ -1139,6 +1150,10 @@
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .to-sky-50 {
+    --tw-gradient-to: var(--color-sky-50);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .to-sky-50\/90 {
     --tw-gradient-to: color-mix(in srgb, oklch(97.7% 0.013 236.62) 90%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1182,6 +1197,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .p-0 {
+    padding: 0px;
   }
   .p-1 {
     padding: var(--spacing);
@@ -1276,6 +1294,9 @@
   .text-center {
     text-align: center;
   }
+  .text-left {
+    text-align: left;
+  }
   .text-right {
     text-align: right;
   }
@@ -1364,6 +1385,9 @@
   }
   .text-amber-600 {
     color: var(--color-amber-600);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
   }
   .text-amber-900 {
     color: var(--color-amber-900);
@@ -1655,6 +1679,10 @@
       --tw-gradient-from: var(--color-pink-50);
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
     }
+    .hover\:from-sky-50:hover {
+      --tw-gradient-from: var(--color-sky-50);
+      --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
     .hover\:from-teal-50:hover {
       --tw-gradient-from: var(--color-teal-50);
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -1720,6 +1748,17 @@
       }
     }
     .hover\:to-sky-100\/70:hover {
+      --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
+    .hover\:to-sky-100\/80:hover {
+      --tw-gradient-to: color-mix(in srgb, oklch(95.1% 0.026 236.824) 80%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:to-sky-100\/80:hover {
+        --tw-gradient-to: color-mix(in oklab, var(--color-sky-100) 80%, transparent);
+      }
+    }
+    .hover\:to-sky-100\/80:hover {
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
     }
     .hover\:to-teal-100\/80:hover {
@@ -2565,10 +2604,25 @@
     .tb-tag.tb-t-blue, .tb-tag.tb-t-green { background:#8da2b8; }
     .tb-group { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; padding:.25rem .4rem .35rem; border-radius:.9rem; }
     .tb-group.g-blue, .tb-group.g-green { background:#f4f7fb; }
+    .tb-group.g-amber { background:#fff7e0; }
+    .tb-btn.hidden, #cloud-status.hidden { display:none !important; }
+    .tb-tag.tb-t-amber { background:#d49a1a; }
+    #cloud-status[data-state=need], #cloud-status[data-state=error] { color:#c2410c; text-decoration:underline; }
     @media (max-width: 480px) {
       .tb-btn { padding:.14rem .36rem; font-size:11.5px; gap:.2rem; }
       .tb-group { gap:.22rem; padding:.22rem .3rem .3rem; }
       .tb-tag { font-size:10.5px; padding:.05rem .35rem; }
+    }
+    /* 窄手機：人數列與工具列排得更緊湊，避免單獨掉一行 */
+    @media (max-width: 400px) {
+      #btn-apply-counts { padding:.14rem .5rem; margin-left:auto; }
+      #settings-modal .bg-amber-50 { column-gap:.5rem; }
+      #count-total-text, #count-total-text + span { font-size:11px; }
+    }
+    @media (max-width: 380px) {
+      #settings-modal span:has(> #count-total-text) { display:none; }
+      #settings-modal details > summary .tb-tip-text { display:none; }
+      #settings-modal details > summary { padding-left:.4rem; padding-right:.4rem; }
     }
     .again-badge { position:absolute; top:10px; right:10px; z-index:5; pointer-events:none; width:38px; height:38px; border-radius:999px;
       align-items:center; justify-content:center; border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.3); animation: againPulse 1.6s ease-in-out infinite; }
@@ -2576,6 +2630,7 @@
     @media (prefers-reduced-motion: reduce) { .again-badge { animation:none; } }
     .hdr-tile-label { font-size: 11px; line-height: 1; white-space: nowrap; font-weight: 800; }
     @media (min-width: 640px) { .hdr-tile { width: 4.4rem; } .hdr-tile-label { font-size: 12px; } }
+    @media (max-width: 380px) { .hdr-tile { padding: 0 .1rem; } .hdr-tile-label { font-size: 10px; letter-spacing: -.02em; } }
     @media (min-width: 1024px) { .hdr-tile { height: 3.1rem; } }
     @media (min-width: 640px) and (max-width: 1279px) { body.zy-on .theme-title { font-size: 1.35em !important; gap: 0.8em !important; } }
     /* ===== 注音版（只用在主畫面給小朋友看的字）===== */
@@ -2987,8 +3042,8 @@
             </div>
           </div>
 
-          <!-- 五個功能鈕（圖示在上、文字在下，大小一致）-->
-          <div class="grid grid-cols-5 gap-1.5 w-full sm:w-auto shrink-0">
+          <!-- 六個功能鈕（圖示在上、文字在下，大小一致）-->
+          <div class="grid grid-cols-6 gap-1.5 w-full sm:w-auto shrink-0">
             <button id="btn-zy-toggle" type="button" aria-pressed="false" title="ㄅㄆㄇ注音版：畫面文字加上注音" aria-label="ㄅㄆㄇ注音版"
               class="hdr-tile bg-gradient-to-b from-white to-pink-50 hover:from-pink-50 hover:to-pink-100/80 text-pink-800 border-pink-300">
               <span class="text-[15px] font-black tracking-tighter leading-none whitespace-nowrap">ㄅㄆㄇ</span>
@@ -3013,6 +3068,11 @@
               class="hdr-tile bg-gradient-to-b from-white to-violet-50 hover:from-violet-50 hover:to-violet-100/80 text-violet-800 border-violet-300">
               <span data-face="i-book" data-size="28" class="leading-none"></span>
               <span class="hdr-tile-label">使用說明</span>
+            </button>
+            <button id="btn-cloud-tile" type="button" title="用 Google 帳號登入：名單與照片存在自己的雲端硬碟，換裝置也一樣"
+              class="hdr-tile bg-gradient-to-b from-white to-sky-50 hover:from-sky-50 hover:to-sky-100/80 text-sky-800 border-sky-300">
+              <span id="cloud-tile-icon" class="leading-none flex items-center justify-center" style="height:28px"></span>
+              <span id="cloud-tile-label" class="hdr-tile-label">登入</span>
             </button>
           </div>
         </div>
@@ -3231,8 +3291,17 @@
             </label>
             <button type="button" id="btn-recrop-faces" class="tb-btn tb-blue"
               title="匯入照片時不會自動偵測臉部。需要時按這裡，一次替全部還沒偵測的照片找臉並重新取景（頭頂上方到胸部）；也可以按每位同學旁邊的黃色笑臉只偵測一位">
-              <span data-face="smile" data-size="16"></span> 偵測臉部
+              <span data-face="smile" data-size="16"></span> 偵測全部臉部
             </button>
+          </div>
+          <div class="tb-group g-amber" id="cloud-group">
+            <span class="tb-tag tb-t-amber">雲端</span>
+            <button type="button" id="btn-cloud-login" class="tb-btn tb-main"
+              title="用自己的 Google 帳號登入：名單與照片存在你自己的 Google 雲端硬碟，換裝置登入就一樣">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.9 8.3 4.9 4.9 0 0 1 17.5 18H7z" fill="#bae6fd" stroke="#0369a1" stroke-width="1.4" stroke-linejoin="round"/></svg> Google 登入
+            </button>
+            <button type="button" id="cloud-status" class="hidden text-[11px] font-bold text-slate-600 cursor-pointer bg-transparent border-0 p-0 text-left" title="雲端同步狀態"></button>
+            <button type="button" id="btn-cloud-logout" class="tb-btn tb-blue hidden" title="登出：清掉這台裝置上的名單與照片">登出</button>
           </div>
         </div>
 
@@ -3359,7 +3428,8 @@
           <li><b class="text-pink-700">ㄅㄆㄇ注音版</b>：按 ㄅㄆㄇ 鈕，畫面加注音</li>
           <li>偵測臉部：「名單設定」按 <span data-face="smile" data-size="18"></span> 或「偵測全部臉部」</li>
           <li>可匯入名單及照片（名單可用 Excel）</li>
-          <li>設定可備份，資料不上傳（學生姓名與照片只存在這台裝置的瀏覽器）</li>
+          <li><b class="text-amber-700">雲端登錄（選用）</b>：用自己的 Google 帳號登入，名單與照片存在自己的雲端硬碟，換裝置也一樣；<b>沒登入時，每次開啟都是預設的新畫面</b></li>
+          <li>設定可匯出備份；資料只存在你的 Google 帳號或這台瀏覽器，不會傳給別人</li>
         </ul>
       </div>
       <details class="mt-2 text-[11px] leading-snug text-slate-500">
@@ -3843,7 +3913,7 @@
       const r = await fillMissingZhuyin(need.flatMap(st => Array.from(st.name.trim())));
       if (r.found.length === 0) return;
       need.forEach(st => { st.zhuyin = completeZhuyinString(st.name, st.zhuyin); });
-      saveRosterToStorage();
+      saveRosterToStorage(true);
     }
 
     /* =========================================================================
@@ -4587,31 +4657,43 @@
     /* =========================================================================
        5. 資料儲存與讀取 (LocalStorage)
        ========================================================================= */
+    // 沒登入雲端：每次開啟都是預設的新畫面（不從這台裝置讀名單與照片）
+    // 登入雲端：先用這台暫存的名單顯示，再與雲端同步
     function loadRosterFromStorage() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.boys) && Array.isArray(parsed.girls)) {
-            const clean = sanitizeRoster(parsed);          // 資料被竄改或損毀時，也不會帶進惡意內容
-            if (clean.boys.length + clean.girls.length > 0) {
-              state.roster = clean;
-              return;
+      let cloudOn = false;
+      try { cloudOn = localStorage.getItem('guess_who_cloud_on_v1') === '1'; } catch (e) {}
+      if (cloudOn) {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && Array.isArray(parsed.boys) && Array.isArray(parsed.girls)) {
+              const clean = sanitizeRoster(parsed);          // 資料被竄改或損毀時，也不會帶進惡意內容
+              if (clean.boys.length + clean.girls.length > 0) {
+                state.roster = clean;
+                return;
+              }
             }
           }
+        } catch (e) {
+          console.warn('讀取暫存名單失敗，使用預設範例名單', e);
         }
-      } catch (e) {
-        console.warn('讀取儲存名單失敗，使用預設範例名單', e);
       }
       state.roster = JSON.parse(JSON.stringify(DEFAULT_ROSTER));
     }
 
-    function saveRosterToStorage() {
+    // silent=true：程式自動補資料（不算使用者修改）
+    function saveRosterToStorage(silent) {
+      if (!(window.cloudIsOn && window.cloudIsOn())) {   // 沒登入：只留在這次開啟的畫面裡
+        if (silent !== true) window.__rosterDirty = true;
+        return;
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.roster));
       } catch (e) {
         showToast('⚠️ 照片檔案總容量過大，瀏覽器儲存空間不足！建議改用較小尺寸照片或圖片網址。', 'bg-rose-500');
       }
+      if (window.cloudNotifyChanged) window.cloudNotifyChanged();
     }
 
     /* =========================================================================
@@ -5184,26 +5266,27 @@
       const faceBottom = faceTop + faceH;
       const cx = (face.x + face.w / 2) * W;
 
-      let cropH = faceH * (FACE_FRAMING.headroom + 1 + FACE_FRAMING.below);   // 約 3 倍臉高
+      let cropH = faceH * (FACE_FRAMING.headroom + 1 + FACE_FRAMING.below);   // 約 3.5 倍臉高
       let cropW = cropH * aspect;
-      const s = Math.min(1, W / cropW, H / cropH);
-      let top;
-      if (s < 1) {                           // 照片範圍不夠大：縮小取景框，優先保住完整的頭
-        cropW *= s;
-        cropH *= s;
-        top = faceTop - Math.max(FACE_FRAMING.minHeadroom, FACE_FRAMING.headroom * s) * faceH;   // 寧可少取下半身，也不切到頭髮
-      } else {
-        top = faceTop - FACE_FRAMING.headroom * faceH;
+      let tight = false;                     // 取景框比照片還高（照片不夠高）
+      if (cropH > H) { const s = H / cropH; cropH *= s; cropW *= s; tight = true; }
+      if (cropW > W) {
+        const sh = W / cropW;                // 照片不夠寬：縮小取景框填滿寬度
+        if (cropH * sh >= faceH * 2.4) { cropW *= sh; cropH *= sh; tight = true; }
+        // 縮小後只剩一顆頭：改成不縮小，照片兩側留白（由模糊背景補滿），保住頭＋肩膀
       }
+      let top;
+      if (tight) top = faceTop - Math.max(FACE_FRAMING.minHeadroom, FACE_FRAMING.headroom * (cropH / (faceH * 3.55))) * faceH;   // 寧可少取下半身，也不切到頭髮
+      else top = faceTop - FACE_FRAMING.headroom * faceH;
       top = Math.max(0, Math.min(top, H - cropH));
       if (top + cropH < faceBottom) top = Math.max(0, Math.min(H - cropH, faceBottom - cropH));   // 至少讓下巴進來
-      const left = Math.max(0, Math.min(cx - cropW / 2, W - cropW));
+      const left = cropW >= W ? (W - cropW) / 2 : Math.max(0, Math.min(cx - cropW / 2, W - cropW));   // 比照片寬時置中
       return { left, top, w: cropW, h: cropH };
     }
 
     // 把照片依取景範圍放進容器（容器的比例是多少就鋪滿多少，不留空白）
     function fitFacePhotoBox(box) {
-      const img = box && box.querySelector('img');
+      const img = box && box.querySelector('img.face-main');
       if (!img || !img.naturalWidth) return;
       const fw = box.clientWidth;
       const fh = box.clientHeight;
@@ -5234,7 +5317,8 @@
       const onerr = `onerror="var r=this.closest('.photo-root'); if(r){ r.style.display='none'; if(r.nextElementSibling) r.nextElementSibling.style.display='flex'; }"`;
       if (f && [f.x, f.y, f.w, f.h].every(Number.isFinite) && f.w > 0 && f.h > 0) {
         return `<div class="photo-root face-photo-box relative w-full h-full overflow-hidden" data-fx="${f.x}" data-fy="${f.y}" data-fw="${f.w}" data-fh="${f.h}">
-          <img src="${src}" alt="同學照片" style="position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;opacity:0" onload="fitFacePhotoBox(this.parentNode)" ${onerr} />
+          <img src="${src}" alt="" aria-hidden="true" class="face-bg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.92);transform:scale(1.2)" />
+          <img src="${src}" alt="同學照片" class="face-main" style="position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;opacity:0" onload="fitFacePhotoBox(this.parentNode)" ${onerr} />
         </div>`;
       }
       return `<img src="${src}" alt="同學照片" class="photo-root w-full h-full object-cover" style="object-position:50% 20%" ${onerr} />`;
@@ -5286,7 +5370,7 @@
     function faceStatusMessage(status) {
       if (status === 'found') return '✅ 已偵測到臉部：自動取「頭頂上方一點空間到胸部」，並依照片框比例鋪滿！';
       if (status === 'notfound') return '⚠️ 沒偵測到臉部，已改用一般鋪滿（偏上）；建議換一張臉部更清楚的正面照。';
-      if (status === 'unavailable') return '⚠️ 臉部偵測元件需要網路才能載入，目前先用一般鋪滿；連上網路後可按「偵測臉部重新裁切」。';
+      if (status === 'unavailable') return '⚠️ 臉部偵測元件需要網路才能載入，目前先用一般鋪滿；連上網路後可按「偵測全部臉部」。';
       return '⚠️ 這張照片讀取失敗，請換一張試試！';
     }
 
@@ -5786,7 +5870,7 @@
       if (incompleteCount > 0) {
         showToast(`✅ 已儲存；但還有 ${incompleteCount} 位同學的注音不完整（欄位標紅），可回名單設定補上。`, 'bg-orange-500');
       } else {
-        showToast('✅ 班級名單與照片已成功儲存並套用！', 'bg-emerald-500');
+        showToast('✅ 班級名單與照片已成功儲存並套用！' + (window.cloudSaveHint ? window.cloudSaveHint() : ''), 'bg-emerald-500');
       }
     }
 
@@ -6092,6 +6176,290 @@
       document.getElementById('btn-hdr-larger').addEventListener('click', function () { step(0.1); });
       apply();
     })();
+  </script>
+
+  <script>
+  /* =========================================================================
+     雲端登錄（選用）：用自己的 Google 帳號，把名單與照片存在「自己的」Google 雲端硬碟 App 專用資料夾
+     ‧ 沒登入：每次開啟都是預設的新畫面，不在這台裝置留下名單與照片
+     ‧ 登入後：儲存名單會自動備份到雲端；換裝置登入就是同一份
+     ========================================================================= */
+  (function () {
+    var CLIENT_ID = '__GOOGLE_CLIENT_ID__';   // Google OAuth 用戶端 ID（xxxx.apps.googleusercontent.com）
+    var SCOPE = 'https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
+    var FILE_NAME = 'guess-who-roster.json';
+    var K_ON = 'guess_who_cloud_on_v1', K_EMAIL = 'guess_who_cloud_email_v1', K_REV = 'guess_who_cloud_rev_v1', K_PEND = 'guess_who_cloud_pending_v1';
+    var cloud = { on: false, email: '', token: '', exp: 0, fileId: '', status: 'off', last: null, timer: null, busy: false };
+    var gsiP = null, lastPull = 0;
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    function $(id) { return document.getElementById(id); }
+    function inAppBrowser() { return /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent || ''); }
+    function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+    window.cloudIsOn = function () { return cloud.on; };
+    window.cloudSaveHint = function () { return cloud.on ? '（已同步到雲端）' : '（沒登入雲端：關掉後不會保留）'; };
+
+    /* ---------- 畫面 ---------- */
+    var CLOUD_SVG = function (c) { return '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.9 8.3 4.9 4.9 0 0 1 17.5 18H7z" fill="' + c + '" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/></svg>'; };
+    function render() {
+      var login = $('btn-cloud-login'), logout = $('btn-cloud-logout'), st = $('cloud-status'), ti = $('cloud-tile-icon'), tl = $('cloud-tile-label');
+      if (!login) return;
+      login.classList.toggle('hidden', cloud.on);
+      logout.classList.toggle('hidden', !cloud.on);
+      st.classList.toggle('hidden', !cloud.on);
+      var txt = '', col = '#86efac';
+      if (cloud.on) {
+        if (cloud.status === 'syncing') { txt = '同步中…'; col = '#fde68a'; }
+        else if (cloud.status === 'need') { txt = '需要重新連線，點這裡'; col = '#fdba74'; }
+        else if (cloud.status === 'error') { txt = '同步失敗，點這裡重試'; col = '#fca5a5'; }
+        else { txt = '已同步' + (cloud.last ? ' ' + cloud.last : ''); }
+        st.textContent = cloud.email ? cloud.email + '・' + txt : txt;
+        st.dataset.state = cloud.status;
+      }
+      if (ti) {
+        var big = function (fill, stroke) { return '<svg viewBox="0 0 40 32" width="36" height="28" aria-hidden="true"><path d="M11 27a8 8 0 0 1-1-15.9A10.5 10.5 0 0 1 30 9.5 8.6 8.6 0 0 1 29 27H11z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' + (cloud.on && cloud.status === 'ok' ? '<path d="M14 18l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>'; };
+        if (!cloud.on) { ti.innerHTML = big('#bae6fd', '#0369a1'); tl.textContent = '登入'; }
+        else if (cloud.status === 'ok') { ti.innerHTML = big('#34d399', '#047857'); tl.textContent = '已登入'; }
+        else if (cloud.status === 'syncing') { ti.innerHTML = big('#fde68a', '#b45309'); tl.textContent = '同步中'; }
+        else { ti.innerHTML = big('#fdba74', '#c2410c'); tl.textContent = '要重連'; }
+      }
+    }
+
+    function choose(title, lines, buttons) {
+      return new Promise(function (resolve) {
+        var old = $('cloud-choice'); if (old) old.remove();
+        var wrap = document.createElement('div');
+        wrap.id = 'cloud-choice'; wrap.setAttribute('role', 'dialog');
+        wrap.style.cssText = 'position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.6);padding:16px';
+        var box = document.createElement('div');
+        box.style.cssText = 'background:#fff;border:4px solid #fbbf24;border-radius:24px;max-width:480px;width:100%;padding:20px 22px;box-shadow:0 20px 50px rgba(0,0,0,.4);font-family:inherit';
+        var h = document.createElement('div'); h.textContent = title; h.style.cssText = 'font-size:21px;font-weight:900;color:#0369a1;margin-bottom:8px'; box.appendChild(h);
+        lines.forEach(function (t) { var p = document.createElement('div'); p.textContent = t || '\u00a0'; p.style.cssText = 'font-size:16px;font-weight:700;color:#334155;line-height:1.6'; box.appendChild(p); });
+        buttons.forEach(function (b, i) {
+          var el = document.createElement('button'); el.type = 'button'; el.textContent = b.label;
+          el.style.cssText = 'margin-top:10px;width:100%;padding:10px;border-radius:16px;border:0;font-size:17px;font-weight:900;cursor:pointer;color:#fff;background:' + (b.color || '#0ea5e9');
+          el.addEventListener('click', function () { wrap.remove(); resolve(i); });
+          box.appendChild(el);
+        });
+        wrap.appendChild(box); document.body.appendChild(wrap);
+      });
+    }
+
+    /* ---------- Google 登入（取得權杖）---------- */
+    function loadGsi() {
+      if (window.google && google.accounts && google.accounts.oauth2) return Promise.resolve();
+      if (gsiP) return gsiP;
+      gsiP = new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+        s.onload = res; s.onerror = function () { gsiP = null; rej(new Error('offline')); };
+        document.head.appendChild(s);
+      });
+      return gsiP;
+    }
+    function getToken(interactive) {
+      if (cloud.token && Date.now() < cloud.exp - 60000) return Promise.resolve(cloud.token);
+      return loadGsi().then(function () {
+        return new Promise(function (resolve, reject) {
+          var cfg = {
+            client_id: CLIENT_ID, scope: SCOPE,
+            prompt: interactive ? (cloud.email ? '' : 'select_account') : 'none',
+            callback: function (r) {
+              if (!r || r.error) { reject(new Error((r && r.error) || 'denied')); return; }
+              if (google.accounts.oauth2.hasGrantedAllScopes && !google.accounts.oauth2.hasGrantedAllScopes(r, 'https://www.googleapis.com/auth/drive.appdata')) { reject(new Error('scope')); return; }
+              cloud.token = r.access_token; cloud.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000;
+              resolve(cloud.token);
+            },
+            error_callback: function (e) { reject(new Error((e && e.type) || 'popup')); }
+          };
+          if (cloud.email) cfg.hint = cloud.email;
+          google.accounts.oauth2.initTokenClient(cfg).requestAccessToken();
+        });
+      });
+    }
+    function api(url, opt) {
+      return getToken(false).then(function (t) {
+        opt = opt || {}; opt.headers = Object.assign({ Authorization: 'Bearer ' + t }, opt.headers || {});
+        return fetch(url, opt);
+      }).then(function (r) {
+        if (r.status === 401) { cloud.token = ''; cloud.exp = 0; }
+        if (!r.ok) throw new Error('http' + r.status);
+        return r;
+      });
+    }
+
+    /* ---------- 雲端硬碟 App 專用資料夾的檔案 ---------- */
+    function findFile() {
+      var q = encodeURIComponent("name='" + FILE_NAME + "'");
+      return api('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + q + '&fields=files(id,modifiedTime)&orderBy=modifiedTime%20desc&pageSize=1')
+        .then(function (r) { return r.json(); }).then(function (j) { return (j.files && j.files[0]) || null; });
+    }
+    function download(id) { return api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media').then(function (r) { return r.json(); }); }
+    function payload() { return JSON.stringify({ app: 'guess-who-class-raffle', version: 1, savedAt: new Date().toISOString(), zhuyinExtra: (typeof zhuyinExtra !== 'undefined' ? zhuyinExtra : {}), roster: state.roster }); }
+    function upload() {
+      var b = 'gw' + Math.random().toString(36).slice(2);
+      var meta = cloud.fileId ? {} : { name: FILE_NAME, parents: ['appDataFolder'] };
+      var body = '--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + JSON.stringify(meta) + '\r\n--' + b + '\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n' + payload() + '\r\n--' + b + '--';
+      var url = cloud.fileId
+        ? 'https://www.googleapis.com/upload/drive/v3/files/' + cloud.fileId + '?uploadType=multipart&fields=id,modifiedTime'
+        : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime';
+      return api(url, { method: cloud.fileId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: body })
+        .then(function (r) { return r.json(); });
+    }
+
+    /* ---------- 同步 ---------- */
+    function cacheWrite() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.roster)); } catch (e) {} }
+    function applyRoster(roster) {
+      state.roster = roster; cacheWrite();
+      ['boys', 'girls'].forEach(function (g) { state.drawnIds[g].clear(); resetSide(g); });
+      updateCountersUI();
+    }
+    function legacyRoster() {
+      try {
+        var p = JSON.parse(lsGet(STORAGE_KEY) || 'null');
+        if (!p || !Array.isArray(p.boys) || !Array.isArray(p.girls)) return null;
+        var c = sanitizeRoster(p), n = c.boys.length + c.girls.length;
+        if (!n) return null;
+        var names = function (r) { return r.boys.concat(r.girls).map(function (s) { return s.name; }).join('|'); };
+        var hasPhoto = c.boys.concat(c.girls).some(function (s) { return !!s.photo; });
+        return (!hasPhoto && names(c) === names(DEFAULT_ROSTER)) ? null : c;
+      } catch (e) { return null; }
+    }
+    function counts(r) { return '男生 ' + r.boys.length + ' 位、女生 ' + r.girls.length + ' 位'; }
+
+    function pushNow() {
+      if (!cloud.on) return Promise.resolve();
+      cloud.status = 'syncing'; render();
+      return upload().then(function (f) {
+        cloud.fileId = f.id; lsSet(K_REV, f.modifiedTime); lsDel(K_PEND);
+        cloud.status = 'ok'; cloud.last = hhmm(); render();
+      }).catch(function (e) {
+        lsSet(K_PEND, '1');
+        cloud.status = (/interaction|popup|denied|offline|scope|http401|Failed|network/i.test(String(e && e.message)) || !navigator.onLine) ? 'need' : 'error';
+        render();
+      });
+    }
+    function syncDown(first) {
+      cloud.status = 'syncing'; render();
+      return findFile().then(function (f) {
+        cloud.fileId = f ? f.id : '';
+        var dirty = !!window.__rosterDirty, pend = lsGet(K_PEND) === '1';
+        if (!f) {
+          if (!dirty && !pend && first) {
+            var lg = legacyRoster();
+            if (lg) return choose('這台裝置之前存過名單', ['有 ' + counts(lg) + '。', '要上傳到雲端嗎？'], [
+              { label: '上傳這份名單到雲端' }, { label: '不用，從預設名單開始', color: '#94a3b8' }
+            ]).then(function (i) { if (i === 0) applyRoster(lg); return pushNow(); });
+          }
+          return pushNow();
+        }
+        var rev = lsGet(K_REV);
+        if (pend) return pushNow();                                   // 這台有還沒上傳的修改：以這台為準
+        if (first && dirty) {
+          return choose('雲端已經有名單', ['雲端已經存有名單（別的裝置或之前存的）。', '這台目前的名單是登入前才改的，要用哪一份？'], [
+            { label: '用雲端的名單' }, { label: '用這台目前的，覆蓋雲端', color: '#f97316' }
+          ]).then(function (i) { return i === 1 ? pushNow() : pull(f); });
+        }
+        if (rev !== f.modifiedTime) return pull(f);
+        cloud.status = 'ok'; cloud.last = hhmm(); render();
+      }).catch(failed);
+    }
+    function pull(f) {
+      return download(f.id).then(function (data) {
+        var clean = sanitizeRoster(data && data.roster ? data.roster : data);
+        if (clean.boys.length + clean.girls.length > 0) applyRoster(clean);
+        lsSet(K_REV, f.modifiedTime); window.__rosterDirty = false;
+        cloud.status = 'ok'; cloud.last = hhmm(); render();
+      });
+    }
+    function failed(e) {
+      var m = String(e && e.message);
+      cloud.status = (/interaction|popup|denied|offline|scope|http401|login|consent|Failed|network/i.test(m) || !navigator.onLine) ? 'need' : 'error';
+      render();
+    }
+
+    /* 儲存名單時由 saveRosterToStorage 呼叫：稍等一下再上傳（連續修改只傳一次）*/
+    window.cloudNotifyChanged = function () {
+      if (!cloud.on) return;
+      cacheWrite(); lsSet(K_PEND, '1');
+      clearTimeout(cloud.timer);
+      cloud.timer = setTimeout(pushNow, 1200);
+    };
+
+    /* ---------- 按鈕 ---------- */
+    function login() {
+      if (inAppBrowser()) {
+        showInfoDialog('請改用瀏覽器開啟', ['Google 不允許在 LINE 這類內建瀏覽器登入。', '請點右上角「…」，選「用預設瀏覽器開啟」（Safari 或 Chrome），再按登入。']);
+        return;
+      }
+      if (!CLIENT_ID || CLIENT_ID.indexOf('__') === 0) { showInfoDialog('還不能登入', ['這個版本還沒有填入 Google 用戶端 ID。']); return; }
+      getToken(true).then(function () {
+        return fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + cloud.token } }).then(function (r) { return r.ok ? r.json() : {}; });
+      }).then(function (u) {
+        cloud.on = true; cloud.email = (u && u.email) || ''; lsSet(K_ON, '1'); lsSet(K_EMAIL, cloud.email);
+        return syncDown(true);
+      }).then(function () {
+        if (cloud.status === 'ok') showToast('☁️ 已登入，名單會自動存到你的 Google 雲端硬碟', 'bg-emerald-500');
+      }).catch(function (e) {
+        var m = String(e && e.message);
+        if (cloud.on) { failed(e); return; }
+        if (/popup_closed|access_denied|denied/i.test(m)) showToast('已取消登入', 'bg-slate-500');
+        else if (/scope/.test(m)) showToast('⚠️ 需要勾選「雲端硬碟」的權限才能存名單', 'bg-orange-500');
+        else showToast('⚠️ 登入失敗，請確認網路後再試一次', 'bg-rose-500');
+      });
+    }
+    function reconnect() {
+      getToken(true).then(function () { return lsGet(K_PEND) === '1' ? pushNow() : syncDown(false); }).catch(failed);
+    }
+    function logout() {
+      var pend = lsGet(K_PEND) === '1';
+      choose('登出雲端？', [
+        pend ? '還有修改沒傳到雲端，登出後會不見。' : '登出後，這台裝置上的名單與照片會清掉，回到預設畫面。',
+        '雲端裡的資料還在，下次登入會回來。'
+      ], [{ label: '登出', color: '#f97316' }, { label: '取消', color: '#94a3b8' }]).then(function (i) {
+        if (i !== 0) return;
+        try { if (cloud.token && window.google && google.accounts) google.accounts.oauth2.revoke(cloud.token, function () {}); } catch (e) {}
+        [K_ON, K_EMAIL, K_REV, K_PEND, STORAGE_KEY].forEach(lsDel);
+        clearTimeout(cloud.timer);
+        cloud.on = false; cloud.email = ''; cloud.token = ''; cloud.exp = 0; cloud.fileId = ''; cloud.status = 'off'; cloud.last = null;
+        window.__rosterDirty = false;
+        applyRoster(JSON.parse(JSON.stringify(DEFAULT_ROSTER)));
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        if (typeof closeSettingsModal === 'function') closeSettingsModal();
+        render();
+        showToast('已登出，回到預設畫面', 'bg-slate-500');
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      $('btn-cloud-login').addEventListener('click', login);
+      $('btn-cloud-logout').addEventListener('click', logout);
+      $('cloud-status').addEventListener('click', function () { if (cloud.on && (cloud.status === 'need' || cloud.status === 'error')) reconnect(); });
+      $('btn-cloud-tile').addEventListener('click', function () {
+        if (!cloud.on) { login(); return; }
+        if (cloud.status === 'need' || cloud.status === 'error') { reconnect(); return; }
+        choose('雲端已登入', [cloud.email || '', cloud.status === 'syncing' ? '同步中…' : '名單與照片已存在你的 Google 雲端硬碟' + (cloud.last ? '（' + cloud.last + '）' : '')],
+          [{ label: '立即同步' }, { label: '登出', color: '#f97316' }, { label: '關閉', color: '#94a3b8' }]).then(function (i) {
+            if (i === 0) syncDown(false); else if (i === 1) logout();
+          });
+      });
+      if (lsGet(K_ON) === '1') {
+        cloud.on = true; cloud.email = lsGet(K_EMAIL) || '';
+        cloud.status = 'syncing'; render();
+        if (navigator.onLine && CLIENT_ID && CLIENT_ID.indexOf('__') !== 0 && !inAppBrowser()) getToken(false).then(function () { return syncDown(false); }).catch(failed);
+        else { cloud.status = 'need'; render(); }
+      } else render();
+      document.addEventListener('visibilitychange', function () {
+        var m = $('settings-modal');
+        if (document.visibilityState !== 'visible' || !cloud.on || Date.now() - lastPull < 30000) return;
+        if (m && m.classList.contains('flex')) return;
+        if (cloud.token && Date.now() < cloud.exp - 60000) { lastPull = Date.now(); syncDown(false); }
+      });
+    });
+  })();
   </script>
 </body>
 </html>
