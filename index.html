@@ -3080,6 +3080,10 @@
       </div>
     </div>
   </header>
+  <div id="cloud-strip" class="w-full max-w-7xl mx-auto px-4 text-center" style="font-size:11px;line-height:18px;font-weight:700;color:#cbd5e1">
+    <span id="cloud-strip-text"></span>
+    <button type="button" id="cloud-strip-btn" style="margin-left:6px;padding:0 10px;line-height:17px;border-radius:9px;border:0;font-size:11px;font-weight:900;color:#fff;background:#0ea5e9;cursor:pointer"></button>
+  </div>
 
   <!-- ================= 中央核心互動區（左右分割，照片與姓名 4:1） ================= -->
   <main class="w-full max-w-7xl mx-auto px-4 py-0 flex items-center justify-center">
@@ -5586,7 +5590,7 @@
             target.faceDone = false;
             delete target.face;
             renderSettingsEditorList(g);
-            showToast('📷 照片已放入。需要的話可按旁邊的黃色笑臉按鈕偵測臉部；記得按「💾 儲存並套用名單」喔！', 'bg-emerald-500');
+            showToast('📷 照片已放入。需要的話可按旁邊的黃色笑臉按鈕偵測臉部；記得按「💾 儲存並套用名單」喔！' + (window.cloudPhotoHint ? window.cloudPhotoHint() : ''), 'bg-emerald-500');
           });
         });
       });
@@ -6200,6 +6204,7 @@
     function hhmm() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
 
     window.cloudIsOn = function () { return cloud.on; };
+    window.cloudPhotoHint = function () { return cloud.on ? '（儲存後會同步到雲端）' : '（沒登入雲端，關掉就不保留）'; };
     window.cloudSaveHint = function () { return cloud.on ? '（已同步到雲端）' : '（沒登入雲端：關掉後不會保留）'; };
 
     /* ---------- 畫面 ---------- */
@@ -6218,6 +6223,12 @@
         else { txt = '已同步' + (cloud.last ? ' ' + cloud.last : ''); }
         st.textContent = cloud.email ? cloud.email + '・' + txt : txt;
         st.dataset.state = cloud.status;
+      }
+      var sb = $('cloud-strip-btn'), stx = $('cloud-strip-text');
+      if (sb) {
+        if (!cloud.on) { stx.textContent = '未登入・名單只在這次開啟有效'; sb.textContent = '雲端登入'; sb.dataset.act = 'login'; sb.style.background = '#0ea5e9'; }
+        else if (cloud.status === 'need' || cloud.status === 'error') { stx.textContent = '雲端同步中斷・帳號：' + (cloud.email || ''); sb.textContent = '重新連線'; sb.dataset.act = 'reconnect'; sb.style.background = '#f97316'; }
+        else { stx.textContent = '雲端同步已開啟・帳號：' + (cloud.email || ''); sb.textContent = '登出'; sb.dataset.act = 'logout'; sb.style.background = '#64748b'; }
       }
       if (ti) {
         var big = function (fill, stroke) { return '<svg viewBox="0 0 40 32" width="36" height="28" aria-hidden="true"><path d="M11 27a8 8 0 0 1-1-15.9A10.5 10.5 0 0 1 30 9.5 8.6 8.6 0 0 1 29 27H11z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/>' + (cloud.on && cloud.status === 'ok' ? '<path d="M14 18l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '') + '</svg>'; };
@@ -6438,6 +6449,10 @@
       $('btn-cloud-login').addEventListener('click', login);
       $('btn-cloud-logout').addEventListener('click', logout);
       $('cloud-status').addEventListener('click', function () { if (cloud.on && (cloud.status === 'need' || cloud.status === 'error')) reconnect(); });
+      $('cloud-strip-btn').addEventListener('click', function () {
+        var a = this.dataset.act;
+        if (a === 'login') login(); else if (a === 'reconnect') reconnect(); else logout();
+      });
       $('btn-cloud-tile').addEventListener('click', function () {
         if (!cloud.on) { login(); return; }
         if (cloud.status === 'need' || cloud.status === 'error') { reconnect(); return; }
